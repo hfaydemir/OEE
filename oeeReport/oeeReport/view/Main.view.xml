@@ -1,0 +1,404 @@
+<mvc:View
+	xmlns:unified="sap.ui.unified"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns="sap.m"
+	xmlns:l="sap.ui.layout"
+	xmlns:ui="sap.ui.table"
+	xmlns:html="http://www.w3.org/1999/xhtml"
+	xmlns:core="sap.ui.core"
+	xmlns:f="sap.f" height="100%" controllerName="oeeReport.controller.Main">
+	<App id="idApp">
+		<f:DynamicPage>
+			<f:title>
+				<f:DynamicPageTitle>
+					<f:actions>
+						<OverflowToolbar style="Clear">
+							<ToolbarSpacer />
+							<Label id="idLabelCurrentDate" />
+						</OverflowToolbar>
+					</f:actions>
+					<f:heading>
+						<OverflowToolbar design="Transparent" style="Clear" width="100%">
+							<Button id="idButtonOpenFilter" icon="sap-icon://search"
+                                press=".onPressOpenFilter" type="Emphasized">
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow" />
+								</layoutData>
+							</Button>
+							<ToolbarSpacer width="1vw" />
+							<ToolbarSeparator>
+								<layoutData>
+									<OverflowToolbarLayoutData priority="NeverOverflow" />
+								</layoutData>
+							</ToolbarSeparator>
+							<ToolbarSpacer width="1vw" />
+							<Title text="{i18n>title}" level="H3" titleStyle="H3" />
+						</OverflowToolbar>
+					</f:heading>
+					<f:actions>
+						<OverflowToolbar design="Transparent" />
+					</f:actions>
+				</f:DynamicPageTitle>
+			</f:title>
+			<f:header>
+				<f:DynamicPageHeader pinnable="false">
+					<f:content>
+						<HBox justifyContent="Start" width="100%">
+							<SegmentedButton id="idTypeSegmentButton" selectedKey="sku"
+                                selectionChange="onSelectionChangeTable">
+								<items>
+									<SegmentedButtonItem width="9.4rem" text="{i18n>SKU}" key="sku" />
+									<SegmentedButtonItem width="9.4rem" text="{i18n>Shift}"
+                                        key="shift" />
+									<SegmentedButtonItem width="9.4rem" text="{i18n>workCenter}"
+                                        key="workcenter" />
+									<SegmentedButtonItem width="9.4rem" text="{i18n>workCenterTeam}"
+                                        key="workcenterteam" />
+									<SegmentedButtonItem width="9.4rem" text="{i18n>Production}"
+                                        key="production" />
+									<SegmentedButtonItem width="9.4rem" text="Grupla" key="group" />
+								</items>
+							</SegmentedButton>
+							<Button id="idPeriodicButton" text="{i18n>Periodic}" width="9.4rem"
+                                type="Default" press="onPressPeriodic"></Button>
+						</HBox>
+				<HBox id="idGroupBar" visible="false" justifyContent="Start" alignItems="Center" class="sapUiSmallMarginBottom">
+  <items>
+<MultiComboBox id="idGroupComboBox" width="300px" placeholder="İş Yeri Seçiniz">
+</MultiComboBox>
+    <Button text="Filtrele" type="Emphasized" press=".onGroupFilterPress" />
+  </items>
+</HBox>
+
+					</f:content>
+				</f:DynamicPageHeader>
+			</f:header>
+			<f:content>
+				<l:DynamicSideContent id="idDynamicSideContent" sideContentPosition="Begin">
+					<ui:Table id="idTableReport"
+                         class="wordWrap"
+                         rows="{/}"
+                        selectionMode="Single"
+                         visibleRowCountMode="Auto"
+                         enableColumnFreeze="true"
+                         enableCellFilter="true"
+                         showColumnVisibilityMenu="true"
+                         enableGrouping="true"
+                         alternateRowColors="true"
+                         busyIndicatorDelay="0"
+                         modelContextChange="onModelContextChangeReport"
+                         rowsUpdated="onRowsUpdatedColor"
+                         width="100%"
+                         rowHeight="32"
+                         groupBy="ARBPL"
+                    >
+						<ui:footer>
+							<OverflowToolbar>
+                                <!-- SKU seçili iken görünür olacak "Get Duruş Detay" butonu -->
+                                <Button id="idGetDurusDetayButton"
+                                        text="Get Duruş Detay"
+                                        type="Transparent"
+                                        visible="false"
+                                        press=".onGetDurusDetayPress" />
+                                <ToolbarSpacer />
+                                <Label text="{i18n>rows}" showColon="true" />
+                                <Label id="idLabelRowCount" />
+                            </OverflowToolbar>
+						</ui:footer>
+						<ui:extension>
+							<OverflowToolbar>
+								<Button id="idButtonClearFilters" icon="sap-icon://clear-filter"
+                                    tooltip="{i18n>clearAllFilters}" press=".onPressClearFilters" />
+								<Button id="idButtonReset" icon="sap-icon://reset"
+                                    tooltip="{i18n>resetTableToDefault}" press=".onPressResetTable" />
+								<ToolbarSpacer />
+								<Button id="idButtonRefresh" icon="sap-icon://refresh"
+                                    tooltip="{i18n>refreshTable}" press=".onPressRefreshTable" />
+								<Button id="idButtonExport" icon="sap-icon://excel-attachment"
+                                    tooltip="{i18n>exportToExcel}" press=".onPressExportToExcel" />
+							</OverflowToolbar>
+						</ui:extension>
+						<ui:columns>
+							<ui:Column id="idColumnPlant" width="7.5rem" sortProperty="PLANT"
+                                filterProperty="PLANT">
+								<Label text="{i18n>PLANT}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{WERKS}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column   id="idColumnWorkCenter" width="7.5rem" sortProperty="ARBPL"
+                                filterProperty="ARBPL">
+								<Label text="{i18n>workCenter}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{ARBPL}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column  id="idColumnWorkCenterTeam" width="7.5rem"
+                                sortProperty="TEAM" filterProperty="TEAM" visible="false">
+								<Label text="{i18n>workCenterTeam}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{TEAM}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnDate" width="7.5rem" sortProperty="DATE"
+                                filterProperty="DATE">
+								<Label text="{i18n>date}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{DATE}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column visible="false" id="idColumnWorkCenter2" sortProperty="ARBPL"
+                                filterProperty="ARBPL">
+								<Label text="{i18n>workCenter}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{ARBPL}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnShift" sortProperty="SHIFT"
+                                filterProperty="SHIFT">
+								<Label text="{i18n>Shift}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{SHIFT}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnSKU1" width="7.5rem" sortProperty="SKU"
+                                filterProperty="SKU">
+								<Label text="{i18n>SKU}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{SKU}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column visible="false" id="idColumnSKU2" sortProperty="SKU"
+                                filterProperty="SKU">
+								<Label text="{i18n>SKU}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{SKU}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column visible="false" id="idColumnTargetPlannedProduction"
+                                sortProperty="TARGET_PLANNED_PRODUCTION"
+                                filterProperty="TARGET_PLANNED_PRODUCTION">
+								<Label text="{i18n>targetPlannedProduction}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{TARGET_PLANNED_PRODUCTION}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column visible="false" id="idColumnActualProductionUnit"
+                                sortProperty="ACT_PROD_UNIT" filterProperty="ACT_PROD_UNIT">
+								<Label text="{i18n>ACTUAL_PRODUCTION_UNIT}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{ACT_PROD_UNIT}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column visible="false" id="idColumnReasonCode"
+                                sortProperty="REASON_CODE1" filterProperty="REASON_CODE1">
+								<Label text="{i18n>reasonCode1}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{REASON_CODE1}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column visible="false" id="idColumnType" sortProperty="TYPE"
+                                filterProperty="TYPE">
+								<Label text="{i18n>type}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{TYPE}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column visible="false" id="idColumnSumStoppageByType"
+                                sortProperty="SUM_STOPPAGE_BY_TYPE"
+                                filterProperty="SUM_STOPPAGE_BY_TYPE">
+								<Label text="{i18n>sumStoppageByType}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{SUM_STOPPAGE_BY_TYPE}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column visible="false" id="idColumnTotalDowntime"
+                                sortProperty="TTL_DWNTM" filterProperty="TTL_DWNTM">
+								<Label text="{i18n>totalDowntime}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{TTL_DWNTM}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column visible="false" id="idColumnTargetProduction"
+                                sortProperty="TARGET_PRODUCTION" filterProperty="TARGET_PRODUCTION">
+								<Label text="{i18n>targetProduction}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{TARGET_PRODUCTION}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnOee" width="7.5rem" sortProperty="OEE"
+                                filterProperty="OEE">
+								<Label text="{i18n>OEE}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{OEE}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnAvailability" width="7.5rem"
+                                sortProperty="AVAILABILITY" filterProperty="AVAILABILITY">
+								<Label text="{i18n>AVAILABILITY}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{AVAILABILITY}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnPerformance" width="7.5rem"
+                                sortProperty="PERFORMANCE" filterProperty="PERFORMANCE">
+								<Label text="{i18n>PERFORMANCE}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{PERFORMANCE}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnQuality" width="7.5rem" sortProperty="QUALITY"
+                                filterProperty="QUALITY">
+								<Label text="{i18n>QUALITY}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{QUALITY}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnTotalScheduluedCapacity" width="7.5rem"
+                                sortProperty="TTL_SCH_CAP" filterProperty="TTL_SCH_CAP"
+                                filterOperator="EQ">
+								<Label text="{i18n>TOTAL_SCHEDULUED_CAPACITY}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{TTL_SCH_CAP}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnTotalNetWorkingDuration" width="7.5rem"
+                                sortProperty="TTL_NET_WRK_DRT" filterProperty="TTL_NET_WRK_DRT"
+                                filterOperator="EQ">
+								<Label text="{i18n>TOTAL_NET_WORKING_DURATION}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{TTL_NET_WRK_DRT}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnTotalDowntime2" width="7.5rem"
+                                sortProperty="TOTAL DOWNTIME" filterProperty="TOTAL DOWNTIME">
+								<Label text="{i18n>TOTAL_DOWNTIME}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{TTL_DWNTM}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnTotalScheduledDowntime" width="7.5rem"
+                                sortProperty="TTL_SCH_DWNTM" filterProperty="TTL_SCH_DWNTM"
+                                filterOperator="EQ">
+								<Label text="{i18n>TOTAL_SCHEDULED_DOWNTIME}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{TTL_SCH_DWNTM}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnTotalUnscheduledDowntime" width="7.5rem"
+                                sortProperty="TTL_UNSCH_DWNTM" filterProperty="TTL_UNSCH_DWNTM"
+                                filterOperator="EQ">
+								<Label text="{i18n>TOTAL_UNSCHEDULED_DOWNTIME}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{TTL_UNSCH_DWNTM}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idColumnTargetProduction2" width="7.5rem"
+                                sortProperty="TARGET_PRODUCTION" filterProperty="TARGET_PRODUCTION"
+                                filterOperator="EQ">
+								<Label text="{i18n>TARGET_PRODUCTION_UNIT}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{TARGET_PRODUCTION}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idTargetSpeedColumn" width="7.5rem"
+                                sortProperty="TARGET_SPEED" filterProperty="TARGET_SPEED"
+                                filterOperator="EQ">
+								<Label text="{i18n>TARGET_SPEED}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{TARGET_SPEED}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idActualSpeedColumn" width="7.5rem"
+                                sortProperty="ACTUAL_SPEED" filterProperty="ACTUAL_SPEED">
+								<Label text="{i18n>ACTUAL_SPEED}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{ACTUAL_SPEED}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idActualProductionUnit" width="7.5rem"
+                                sortProperty="ACT_PROD_UNIT" filterProperty="ACT_PROD_UNIT"
+                                filterOperator="EQ">
+								<Label text="{i18n>ACTUAL_PRODUCTION_UNIT}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{ACT_PROD_UNIT}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idActualProductionSKU" width="7.5rem"
+                                sortProperty="ACT_PROD_SKU" filterProperty="ACT_PROD_SKU">
+								<Label text="{i18n>ACTUAL_PRODUCTION_SKU}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{ACT_PROD_SKU}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idActualProductionTne" width="7.5rem"
+                                sortProperty="ACT_PROD_TNE" filterProperty="ACT_PROD_TNE">
+								<Label text="{i18n>ACTUAL_PRODUCTION_TNE}" textAlign="Center"
+                                    width="100%" wrapping="true" />
+								<ui:template>
+									<Text text="{ACT_PROD_TNE}" />
+								</ui:template>
+							</ui:Column>
+							<ui:Column id="idOperatorColumn" width="7.5rem" sortProperty="OPERATOR"
+                                filterProperty="OPERATOR">
+								<Label text="{i18n>OPERATOR}" textAlign="Center" width="100%"
+                                    wrapping="true" />
+								<ui:template>
+									<Text text="{OPERATOR}" tooltip="{OPERATOR}" />
+								</ui:template>
+							</ui:Column>
+						</ui:columns>
+						<ui:customData>
+							<core:CustomData key="labelRowCount" value="idLabelRowCount" />
+							<core:CustomData key="rowColor" value="{= ${ROW_COLOR} ||''}"
+                                writeToDom="true" />
+						</ui:customData>
+					</ui:Table>
+					<l:sideContent>
+						<Toolbar>
+							<Title text="{i18n>reportMainFilter}" titleStyle="H3" level="H3" />
+							<ToolbarSpacer />
+							<Button id="idButtonToggle" icon="sap-icon://pushpin-on"
+                                type="Transparent" press=".onPressToggleSideStick" />
+							<Button id="idButtonHideSide" icon="sap-icon://hide" type="Transparent"
+                                tooltip="{i18n>close}" press=".onPressHideFilter" />
+						</Toolbar>
+						<VBox width="100%" height="90%" class="dynamicSideContent">
+							<mvc:XMLView id="idFilterView" width="90%" height="100%"
+                                viewName="oeeReport.view.Filter" />
+						</VBox>
+					</l:sideContent>
+				</l:DynamicSideContent>
+			</f:content>
+		</f:DynamicPage>
+	</App>
+</mvc:View>

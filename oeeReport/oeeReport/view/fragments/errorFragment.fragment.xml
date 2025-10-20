@@ -1,0 +1,52 @@
+<c:FragmentDefinition
+    xmlns="sap.m"
+    xmlns:c="sap.ui.core"
+>
+    <Dialog state="Information"  title="{i18n>}">
+        <content>
+            <VBox height="100%" width="100%" alignContent="Center" alignItems="Center" justifyContent="Center" class="responsivePaddingMediumAll">
+                <Table id="idFragmentErrorTable" items="{/}">
+                    <columns>
+                        <Column hAlign="Center">
+                            <Label design="Bold" width="100%" textAlign="Center" wrapping="true" text="{i18n>orderNo}" />
+                        </Column>
+                        <Column hAlign="Center">
+                            <Label design="Bold" width="100%" textAlign="Center" wrapping="true" text="{i18n>materialCode}" />
+                        </Column>
+                          <Column hAlign="Center" width="20%">
+                            <Label design="Bold" width="100%" textAlign="Center" wrapping="true" text="{i18n>materialDefinition}" />
+                        </Column>
+                        <Column hAlign="Center" width="20%">
+                            <Label design="Bold" width="100%" textAlign="Center" wrapping="true" text="{i18n>parameter}" />
+                        </Column>
+                        <Column hAlign="Center" width="20%">
+                            <Label design="Bold" width="100%" textAlign="Center" wrapping="true" text="{i18n>parameterValue}" />
+                        </Column>
+                        <Column hAlign="Center" width="20%">
+                            <Label design="Bold" width="100%" textAlign="Center" wrapping="true" />
+                        </Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem vAlign="Middle">
+                            <Text text="{AUFNR}" />
+                            <Text text="{MATNR}" />
+                            <Text text="{MAKTX}" />
+                            <Text text="{CHARNAME}" />
+                            <Input value="{CHARVALUE}" />
+                            <Button width="100%" icon="sap-icon://edit" text="{i18n>update}" press="onPressUpdate" />
+                        </ColumnListItem>
+                    </items>
+                    <layoutData>
+                        <FlexItemData alignSelf="Center" maxWidth="72rem" />
+                    </layoutData>
+                </Table>
+            </VBox>
+
+        </content>
+        <buttons>
+            
+            <Button icon="sap-icon://decline" width="7rem" type="Reject" text="{i18n>close}" press=".onPressFragmentClose" />
+        </buttons>
+    </Dialog>
+</c:FragmentDefinition>
+ 

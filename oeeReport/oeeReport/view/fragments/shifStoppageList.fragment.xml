@@ -1,0 +1,97 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="shiftStoppageDialog" title="Vardiya Duruşları" stretch="false" draggable="true" resizable="true">
+    <content>
+      <!-- ScrollContainer eklenerek yatay kaydırma sağlanıyor -->
+      <ScrollContainer horizontal="true" vertical="true" height="60vh" width="100%">
+        <!-- items binding changed to named model 'stoppage' -->
+        <Table id="idShiftStoppageTable" inset="false" growing="false" items="{stoppage>/Rowsets/Rowset/0/Row}">
+          <columns>
+            <!-- Opsiyonel: dar kolonlarda başlık kırılmasını azaltmak için width verebilirsiniz -->
+            <Column width="8rem"><Text text="ID"/></Column>
+            <Column width="8rem"><Text text="PLANT"/></Column>
+            <Column width="8rem"><Text text="WORK_CENTER"/></Column>
+            <Column width="8rem"><Text text="REPORT_DATE"/></Column>
+            <Column width="6rem"><Text text="REPORT_SHIFT"/></Column>
+            <Column width="8rem"><Text text="STOPPAGE_TYPE"/></Column>
+            <Column width="10rem"><Text text="SHIFT_START_TIME"/></Column>
+            <Column width="10rem"><Text text="SHIFT_END_TIME"/></Column>
+            <Column width="10rem"><Text text="STOPPAGE_START_TIME"/></Column>
+            <Column width="10rem"><Text text="STOPPAGE_END_TIME"/></Column>
+            <Column width="6rem"><Text text="DURATION_MINUTES"/></Column>
+            <Column width="8rem"><Text text="REASON_ID"/></Column>
+            <Column width="10rem"><Text text="REASON_CODE1"/></Column>
+            <Column width="10rem"><Text text="REASON_CODE2"/></Column>
+            <Column width="10rem"><Text text="REASON_CODE3"/></Column>
+            <Column width="12rem"><Text text="STOPPAGE_DESCRIPTION"/></Column>
+            <Column width="12rem"><Text text="NOTIFICATION_DESCRIPTION"/></Column>
+            <Column width="8rem"><Text text="CAUSE_GROUP"/></Column>
+            <Column width="8rem"><Text text="CAUSE_CODE"/></Column>
+            <Column width="8rem"><Text text="CATALOG"/></Column>
+            <Column width="8rem"><Text text="CATALOG_CODE"/></Column>
+            <Column width="10rem"><Text text="CREATED_DATE"/></Column>
+            <Column width="8rem"><Text text="CREATED_BY"/></Column>
+            <Column width="10rem"><Text text="UPDATED_DATE"/></Column>
+            <Column width="8rem"><Text text="UPDATED_BY"/></Column>
+            <Column width="10rem"><Text text="NOTIFICATION_NO"/></Column>
+            <Column width="8rem"><Text text="ORDER_NO"/></Column>
+            <Column width="8rem"><Text text="MATERIAL"/></Column>
+            <Column width="8rem"><Text text="EQUIPMENT"/></Column>
+            <Column width="10rem"><Text text="FUNCTIONAL_LOCATION"/></Column>
+            <Column width="10rem"><Text text="RESPONSIBLE_ARBPL"/></Column>
+            <Column width="8rem"><Text text="STAFF"/></Column>
+            <Column width="10rem"><Text text="TECHNICAL_STAFF"/></Column>
+          </columns>
+          <items>
+            <ColumnListItem>
+              <cells>
+                <!-- all cell bindings prefixed with stoppage> -->
+                <Text text="{stoppage>ID}"/>
+                <Text text="{stoppage>PLANT}"/>
+                <Text text="{stoppage>WORK_CENTER}"/>
+                <Text text="{stoppage>REPORT_DATE}"/>
+                <Text text="{stoppage>REPORT_SHIFT}"/>
+                <Text text="{stoppage>STOPPAGE_TYPE}"/>
+                <Text text="{stoppage>SHIFT_START_TIME}"/>
+                <Text text="{stoppage>SHIFT_END_TIME}"/>
+                <Text text="{stoppage>STOPPAGE_START_TIME}"/>
+                <Text text="{stoppage>STOPPAGE_END_TIME}"/>
+                <Text text="{stoppage>DURATION_MINUTES}"/>
+                <Text text="{stoppage>REASON_ID}"/>
+                <Text text="{stoppage>REASON_CODE1}"/>
+                <Text text="{stoppage>REASON_CODE2}"/>
+                <Text text="{stoppage>REASON_CODE3}"/>
+                <Text text="{stoppage>STOPPAGE_DESCRIPTION}"/>
+                <Text text="{stoppage>NOTIFICATION_DESCRIPTION}"/>
+                <Text text="{stoppage>CAUSE_GROUP}"/>
+                <Text text="{stoppage>CAUSE_CODE}"/>
+                <Text text="{stoppage>CATALOG}"/>
+                <Text text="{stoppage>CATALOG_CODE}"/>
+                <Text text="{stoppage>CREATED_DATE}"/>
+                <Text text="{stoppage>CREATED_BY}"/>
+                <Text text="{stoppage>UPDATED_DATE}"/>
+                <Text text="{stoppage>UPDATED_BY}"/>
+                <Text text="{stoppage>NOTIFICATION_NO}"/>
+                <Text text="{stoppage>ORDER_NO}"/>
+                <Text text="{stoppage>MATERIAL}"/>
+                <Text text="{stoppage>EQUIPMENT}"/>
+                <Text text="{stoppage>FUNCTIONAL_LOCATION}"/>
+                <Text text="{stoppage>RESPONSIBLE_ARBPL}"/>
+                <Text text="{stoppage>STAFF}"/>
+                <Text text="{stoppage>TECHNICAL_STAFF}"/>
+              </cells>
+            </ColumnListItem>
+          </items>
+        </Table>
+      </ScrollContainer>
+    </content>
+
+    <endButton>
+      <Button text="{i18n>close}" press="onCloseShiftStoppage" />
+    </endButton>
+
+    <beginButton>
+      <Button text="Edit" type="Emphasized" press="onShiftEditPress"/>
+    </beginButton>
+
+  </Dialog>
+</core:FragmentDefinition>
