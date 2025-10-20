@@ -57,6 +57,7 @@
 									<SegmentedButtonItem width="9.4rem" text="{i18n>Production}"
                                         key="production" />
 									<SegmentedButtonItem width="9.4rem" text="Grupla" key="group" />
+									<SegmentedButtonItem width="9.4rem" text="{i18n>durusAndon}" key="durusandon" />
 								</items>
 							</SegmentedButton>
 							<Button id="idPeriodicButton" text="{i18n>Periodic}" width="9.4rem"
